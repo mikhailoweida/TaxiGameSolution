@@ -1,0 +1,82 @@
+﻿<Window x:Class="TaxiGame.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Такси Ходилки"
+        Height="600" Width="900"
+        Background="#f4f4f4">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ЛЕВАЯ ПАНЕЛЬ - УПРАВЛЕНИЕ -->
+        <Border Background="White" Padding="10" CornerRadius="8" Grid.Column="0">
+            <StackPanel>
+                <TextBlock Text="ТАКСИ ХОДИЛКИ" FontSize="20" FontWeight="Bold" Margin="0 0 0 10"/>
+
+                <TextBlock Text="Количество игроков (2-4):" Margin="0 10 0 5"/>
+                <TextBox x:Name="PlayerCountTextBox" Text="3" Margin="0 0 0 10" PreviewTextInput="NumberValidationTextBox"/>
+
+                <Button x:Name="BtnStartNewGame" Content="Начать новую игру" Height="35" Margin="0 5" Click="BtnStartNewGame_Click"/>
+                <Button x:Name="BtnRoll" Content="Бросить кубик" Height="35" Margin="0 5" Click="BtnRoll_Click"/>
+                <Button x:Name="BtnSave" Content="Сохранить игру" Height="35" Margin="0 5" Click="BtnSave_Click"/>
+                <Button x:Name="BtnLoad" Content="Загрузить игру" Height="35" Margin="0 5" Click="BtnLoad_Click"/>
+
+                <TextBlock x:Name="GameStatusTextBlock" Margin="0 20 0 0" TextWrapping="Wrap" FontSize="14"/>
+                <TextBlock x:Name="LastDiceTextBlock" Margin="0 5 0 0" FontSize="12" Foreground="Gray"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ПРАВАЯ ПАНЕЛЬ - ПОЛЕ И ИГРОКИ -->
+        <Grid Grid.Column="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- СПИСОК ИГРОКОВ -->
+            <Border Background="White" CornerRadius="8" Padding="10" Grid.Row="0" Margin="0 0 0 10">
+                <StackPanel>
+                    <TextBlock Text="Игроки" FontSize="16" FontWeight="Bold" Margin="0 0 0 5"/>
+                    <ListView x:Name="PlayersListView" Height="120">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Имя" Width="100" DisplayMemberBinding="{Binding Name}"/>
+                                <GridViewColumn Header="Цвет" Width="60" DisplayMemberBinding="{Binding Color}"/>
+                                <GridViewColumn Header="Позиция" Width="60" DisplayMemberBinding="{Binding Position}"/>
+                                <GridViewColumn Header="Деньги" Width="60" DisplayMemberBinding="{Binding Money}"/>
+                                <GridViewColumn Header="Статус" Width="80" DisplayMemberBinding="{Binding Status}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </StackPanel>
+            </Border>
+
+            <!-- ИГРОВОЕ ПОЛЕ -->
+            <Border Background="White" CornerRadius="8" Grid.Row="1">
+                <ScrollViewer Padding="10">
+                    <ItemsControl x:Name="BoardItemsControl">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#333" BorderThickness="1" Margin="2" Padding="5" Width="100" Height="60">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Position}" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Type}" FontSize="11" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Description}" FontSize="9" Foreground="Gray" TextWrapping="Wrap" TextAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
